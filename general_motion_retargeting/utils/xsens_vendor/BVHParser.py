@@ -204,7 +204,8 @@ class BVHParser:
                 self.active = len(self.parents) - 1
                 self.channel_map.append((node, 0))
             elif self.line.startswith("OFFSET"):
-                parts = re.findall(r"[-+]?\d*\.\d+|[-+]?\d+\.\d*", self.line)
+                NUM_RE = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
+                parts = re.findall(NUM_RE, self.line)
                 if len(parts) != 3:
                     raise ValueError(f"Invalid OFFSET format in self.line: {self.line}")
                 offset = [float(p) for p in parts]
@@ -271,7 +272,7 @@ class BVHParser:
                 print(f"MOTION frame time is {self.frame_time} s/frame")
             else:
                 # 解析帧数据
-                parts = re.findall(r"[-+]?\d*\.\d+|[-+]?\d+\.\d*", self.line)
+                parts = re.findall(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?", self.line)
                 frame_data = [float(p) for p in parts]
                 self.frames.append(frame_data)
         except Exception as e:
@@ -324,7 +325,7 @@ class BVHParser:
                     # 转换为 MuJoCo 坐标系: BVH [X, Y, Z] -> MuJoCo [Z, X, Y]
                     mujoco_pos = [bvh_pos[i] * self.scale for i in self.axis_idx]
                     mujoco_rot = [bvh_rot[i] for i in self.axis_idx]
-                    if node.name == "Hips":
+                    if node is self.root:
                         self.positions[fi, node_idx] = mujoco_pos
                     self.rotations[fi, node_idx] = mujoco_rot
 
@@ -517,18 +518,18 @@ class BVHParser:
     def generate_mujoco_xml(self, frame_0=[]):
         def generate_xml(node, indent=2):
             spaces = " " * indent
-            if node.name == "Hips":
+            if node is self.root:
                 # frame_0[2] += 0.2/self.scale
                 pos_str = " ".join(f"{x:.6f}" for x in frame_0)
             else:
                 pos_str = " ".join(f"{x:.6f}" for x in node.offset)
 
             xml = f'{spaces}<body name="{node.name}" pos="{pos_str}">\n'
-            if node.name == "Hips":  # Root
+            if node is self.root:  # Root
                 xml += f'{spaces}  <joint name="floating_base_joint" type="free" limited="false" actuatorfrclimited="false"/>\n'
             else:
                 xml += f'{spaces}  <joint type="ball" name="{node.name}_joint"/>\n'
-            if node.name == "Hips":
+            if node is self.root:
                 xml += (
                     f'{spaces}  <geom type="sphere" size="{str(self.r*1.5)}" rgba="0.5 0.0 1.0 0.5"/>\n'
                 )
