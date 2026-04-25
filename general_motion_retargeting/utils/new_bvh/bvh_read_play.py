@@ -369,7 +369,7 @@ def build_anim_from_bvh(
 def main() -> None:
     argp = argparse.ArgumentParser("Read BVH and play in MuJoCo")
     argp.add_argument("--bvh_file", required=True, type=str, help="Path to BVH file.")
-    argp.add_argument("--scale", default=0.01, type=float, help="Position scaling factor.")
+    argp.add_argument("--scale", default=1.0, type=float, help="Position scaling factor.")
     argp.add_argument(
         "--pos_axis_map",
         default="xyz",
@@ -378,7 +378,7 @@ def main() -> None:
     )
     argp.add_argument(
         "--rot_euler_order",
-        default="yxz",
+        default="zxy",
         type=str,
         help="Euler order used to convert per-joint rotation channels to quaternions.",
     )
@@ -411,7 +411,7 @@ def main() -> None:
     argp.add_argument(
         "--euler_intrinsic",
         action="store_true",
-        default=False,
+        default=True,
         help="Interpret BVH Euler order as intrinsic rotations (recommended for BVH).",
     )
     argp.add_argument(

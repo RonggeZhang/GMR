@@ -1,0 +1,213 @@
+{
+  "robot_root_name": "base_link",
+  "human_root_name": "SKEL_Pelvis",
+  "ground_height": 0.0,
+  "human_height_assumption": 1.0,
+  "use_ik_match_table1": false,
+  "use_ik_match_table2": true,
+  "human_scale_table": {
+    "SKEL_Pelvis": 1.0,
+    "SKEL_L_Clavicle": 1.0,
+    "SKEL_L_UpperArm": 1.0,
+    "SKEL_L_Forearm": 1.0,
+    "SKEL_L_Hand": 1.0,
+    "SKEL_R_Clavicle": 1.0,
+    "SKEL_R_UpperArm": 1.0,
+    "SKEL_R_Forearm": 1.0,
+    "SKEL_R_Hand": 1.0,
+    "SKEL_L_Thigh": 1.0,
+    "SKEL_L_Calf": 1.0,
+    "SKEL_L_Foot": 1.0,
+    "SKEL_L_Toe0": 1.0,
+    "SKEL_R_Thigh": 1.0,
+    "SKEL_R_Calf": 1.0,
+    "SKEL_R_Foot": 1.0,
+    "SKEL_R_Toe0": 1.0
+  },
+  "ik_match_table1": {
+    "base_link": [
+      "SKEL_Pelvis",
+      0,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FL_hip": [
+      "SKEL_L_Clavicle",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FL_thigh": [
+      "SKEL_L_UpperArm",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FL_calf": [
+      "SKEL_L_Hand",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FR_hip": [
+      "SKEL_R_Clavicle",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FR_thigh": [
+      "SKEL_R_UpperArm",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FR_calf": [
+      "SKEL_R_Hand",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RL_hip": [
+      "SKEL_L_Thigh",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RL_thigh": [
+      "SKEL_L_Calf",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RL_calf": [
+      "SKEL_L_Toe0",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RR_hip": [
+      "SKEL_R_Thigh",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RR_thigh": [
+      "SKEL_R_Calf",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RR_calf": [
+      "SKEL_R_Toe0",
+      0,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ]
+  },
+  "ik_match_table2": {
+    "base_link": [
+      "SKEL_Pelvis",
+      30,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FL_hip": [
+      "SKEL_L_Clavicle",
+      20,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FL_thigh": [
+      "SKEL_L_UpperArm",
+      40,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FL_calf": [
+      "SKEL_L_Hand",
+      140,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FR_hip": [
+      "SKEL_R_Clavicle",
+      20,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FR_thigh": [
+      "SKEL_R_UpperArm",
+      40,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "FR_calf": [
+      "SKEL_R_Hand",
+      140,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RL_hip": [
+      "SKEL_L_Thigh",
+      20,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RL_thigh": [
+      "SKEL_L_Calf",
+      40,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RL_calf": [
+      "SKEL_L_Toe0",
+      140,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RR_hip": [
+      "SKEL_R_Thigh",
+      20,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RR_thigh": [
+      "SKEL_R_Calf",
+      40,
+      30,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ],
+    "RR_calf": [
+      "SKEL_R_Toe0",
+      140,
+      20,
+      [0.0, 0.0, 0.0],
+      [1.0, 0.0, 0.0, 0.0]
+    ]
+  }
+}
